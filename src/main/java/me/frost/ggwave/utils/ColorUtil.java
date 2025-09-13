@@ -1,10 +1,10 @@
 package me.frost.ggwave.utils;
 
-import org.bukkit.ChatColor;
+import me.frost.ggwave.utils.iridiumcolorapi.IridiumColorAPI;
 
 public class ColorUtil {
     public static String colorString(final String string) {
-        return ChatColor.translateAlternateColorCodes('&', string);
+        return IridiumColorAPI.process(string);
     }
 
     private ColorUtil() {
