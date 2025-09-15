@@ -1,5 +1,11 @@
 settings:
   permission: "ggwave.use"
+# READ ME!
+# When using zelchat remember to use kyori adventure format like these examples:
+#
+#  - "<#FB0000><bold>G<#FD1F0E><bold>G<#FF3E1C><bold>!<reset>"
+#  - "<#FBBF0C><bold>G<#ECDF22><bold>G<#DDFF38><bold>!<reset>"
+#  - "<#85FB00><bold>G<#64FD1C><bold>G<#42FF38><bold>!<reset>"
 ggwave-messages:
   - "&a&lGG"
   - "&b&lGG"

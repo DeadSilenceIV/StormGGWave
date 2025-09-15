@@ -2,6 +2,7 @@ name: StormGGWave
 version: ${project.version}
 main: me.frost.ggwave.GGWave
 authors: [ frost ]
+softdepend: [ ZelChat ]
 commands:
   ggwave:
     description: "The main command for StormGGWave"
