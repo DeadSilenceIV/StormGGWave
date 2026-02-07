@@ -4,6 +4,7 @@ import me.frost.ggwave.GGWave;
 import me.frost.ggwave.utils.ColorUtil;
 import me.frost.ggwave.utils.MessageUtils;
 import net.kyori.adventure.text.Component;
+import net.kyori.adventure.text.minimessage.MiniMessage;
 import org.bukkit.Bukkit;
 
 import java.util.List;
@@ -55,6 +56,6 @@ public class WaveManager {
 
     public Component getRandomTypeComponent() {
         final var random = getRandomMessage();
-        return Component.text(random);
+        return MessageUtils.MINI_MESSAGE.deserialize(random);
     }
 }
