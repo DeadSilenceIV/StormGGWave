@@ -10,4 +10,5 @@ public class ColorUtil {
     private ColorUtil() {
         throw new RuntimeException("Utility class cannot be instantiated!");
     }
+
 }

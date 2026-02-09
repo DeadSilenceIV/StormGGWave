@@ -1,5 +1,7 @@
 package me.frost.ggwave.utils;
 
+import net.kyori.adventure.text.minimessage.MiniMessage;
+import net.kyori.adventure.text.serializer.plain.PlainTextComponentSerializer;
 import org.bukkit.Bukkit;
 import org.bukkit.command.CommandSender;
 
@@ -27,4 +29,8 @@ public class MessageUtils {
     public void broadcastMessageList(final List<String> message) {
         message.forEach(m -> Bukkit.broadcastMessage(ColorUtil.colorString(m)));
     }
+
+    public static final MiniMessage MINI_MESSAGE = MiniMessage.miniMessage();
+
+    public static final PlainTextComponentSerializer PLAIN_SERIALIZER = PlainTextComponentSerializer.plainText();
 }

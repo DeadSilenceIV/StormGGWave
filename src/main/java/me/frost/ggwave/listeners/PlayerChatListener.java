@@ -2,6 +2,8 @@ package me.frost.ggwave.listeners;
 
 import io.papermc.paper.event.player.AsyncChatEvent;
 import me.frost.ggwave.managers.WaveManager;
+import me.frost.ggwave.utils.MessageUtils;
+import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.serializer.legacy.LegacyComponentSerializer;
 import org.bukkit.event.EventHandler;
 import org.bukkit.event.EventPriority;
@@ -14,13 +16,10 @@ public class PlayerChatListener implements Listener {
         if (!WaveManager.getInstance().hasWaveStarted()) {
             return;
         }
-        String message = LegacyComponentSerializer.legacyAmpersand().serialize(event.message());
-        if (message.contains("gg")) {
-            message = message.replace("gg", WaveManager.getInstance().getRandomType());
+        String rawMessage = MessageUtils.PLAIN_SERIALIZER.serialize(event.message());
+        if (rawMessage.toLowerCase().contains("gg")) {
+            Component message = event.message().replaceText(rbuilder -> rbuilder.match("(?i)gg").replacement(WaveManager.getInstance().getRandomTypeComponent()));
+            event.message(message);
         }
-        if(message.contains("GG")){
-            message = message.replace("GG", WaveManager.getInstance().getRandomType());
-        }
-        event.message(LegacyComponentSerializer.legacyAmpersand().deserialize(message));
     }
 }
